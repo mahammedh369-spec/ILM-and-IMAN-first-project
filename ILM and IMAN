@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <title>ILM & IMAN | Islamic Learning</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f2;
+      color: #173b2d;
+    }
+    header {
+      background: linear-gradient(135deg, #064e3b, #087653);
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+      border-bottom: 4px solid #d6ad48;
+    }
+    header h1 { margin: 0; color: #f5d77a; }
+    header p { margin-bottom: 0; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #033b2d;
+      padding: 10px;
+      gap: 8px;
+    }
+    nav button {
+      background: transparent;
+      color: white;
+      border: 1px solid #c9a646;
+      padding: 10px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    nav button:hover { background: #b28b35; }
+    main {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      border-left: 4px solid #c9a646;
+      box-shadow: 0 3px 12px #0000000c;
+    }
+    h2 { color: #087653; }
+    .arabic {
+      font-size: 25px;
+      text-align: right;
+      line-height: 2;
+      color: #064e3b;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .action {
+      background: #087653;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      background: #064e3b;
+      color: white;
+      padding: 22px;
+      margin-top: 35px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌙 ILM & IMAN</h1>
+  <p>عِلْمٌ وَإِيمَانٌ</p>
+  <p>Knowledge for the Mind • Guidance for Life</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('quran')">Qur'an</button>
+  <button onclick="showPage('hadith')">Hadith</button>
+  <button onclick="showPage('lessons')">Lessons</button>
+  <button onclick="showPage('quiz')">Quiz</button>
+  <button onclick="showPage('register')">Register</button>
+</nav>
+
+<main>
+
+<section id="home">
+  <div class="card">
+    <h2>Welcome to ILM & IMAN 🤍</h2>
+    <p>A place for Islamic knowledge, authentic reminders,
+    learning and brotherhood.</p>
+    <p><strong>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</strong></p>
+    <p>Begin your journey of beneficial knowledge.</p>
+  </div>
+  <div class="card">
+    <h2>Our Mission</h2>
+    <p>To encourage learning, good character, faith,
+    unity and positive community service.</p>
+  </div>
+</section>
+
+<section id="quran" class="hidden">
+  <div class="card">
+    <h2>📖 Qur'an Learning</h2>
+    <p class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p>In the name of Allah, the Most Merciful,
+    the Especially Merciful.</p>
+    <p>Start with reading, understanding and reflecting
+    on the Qur'an.</p>
+  </div>
+</section>
+
+<section id="hadith" class="hidden">
+  <div class="card">
+    <h2>📚 Hadith of the Day</h2>
+    <p class="arabic">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</p>
+    <p>"Actions are judged by intentions."</p>
+    <p><strong>Source:</strong> Sahih al-Bukhari 1;
+    Sahih Muslim 1907.</p>
+    <p>Lesson: Make your intentions sincere in your actions.</p>
+  </div>
+</section>
+
+<section id="lessons" class="hidden">
+  <div class="card">
+    <h2>🌙 Islamic Lessons</h2>
+    <h3>1. Importance of Salah</h3>
+    <p>Learn about the importance of prayer and consistency.</p>
+    <h3>2. Good Character</h3>
+    <p>Practice honesty, kindness, patience and respect.</p>
+    <h3>3. Seeking Knowledge</h3>
+    <p>Learn beneficial knowledge and apply it in daily life.</p>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="card">
+    <h2>📝 Islamic Knowledge Quiz</h2>
+    <p>How many daily obligatory prayers are there?</p>
+    <button class="action" onclick="checkAnswer('five')">Five</button>
+    <button class="action" onclick="checkAnswer('three')">Three</button>
+    <p id="quizResult"></p>
+  </div>
+</section>
+
+<section id="register" class="hidden">
+  <div class="card">
+    <h2>👥 Membership Registration</h2>
+    <p>Welcome to ILM & IMAN. Enter your details below.</p>
+    <form onsubmit="registerMember(event)">
+      <input id="memberName" placeholder="Full Name" required>
+      <input id="telegram" placeholder="Telegram Username (optional)">
+      <textarea id="reason" placeholder="Why do you want to join?" required></textarea>
+      <button class="action" type="submit">Prepare Registration</button>
+    </form>
+    <p id="registerResult"></p>
+    <p><small>This demo does not send or save your registration.</small></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>ILM & IMAN | عِلْمٌ وَإِيمَانٌ</p>
+  <p>Knowledge for the Mind • Guidance for Life</p>
+  <p>May Allah grant us beneficial knowledge. Ameen.</p>
+</footer>
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll("main section").forEach(section => {
+      section.classList.add("hidden");
+    });
+    document.getElementById(page).classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function checkAnswer(answer) {
+    document.getElementById("quizResult").textContent =
+      answer === "five"
+      ? "Correct! Alhamdulillah."
+      : "Not quite. The correct answer is five.";
+  }
+
+  function registerMember(event) {
+    event.preventDefault();
+    const name = document.getElementById("memberName").value;
+    document.getElementById("registerResult").textContent =
+      "Thank you, " + name + ". This is a demo only. Your registration has not been submitted.";
+  }
+</script>
+
+</body>
+</html
